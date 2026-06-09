@@ -627,7 +627,15 @@ async function runAiSuggest() {
 
   aiError.hidden = true;
   aiError.textContent = "";
-  aiResults.innerHTML = "";
+  aiResults.innerHTML = `
+  <div class="ai-card">
+    <div class="ai-card-emoji">⏳</div>
+    <div class="ai-card-info">
+      <div class="ai-card-name">Đang tạo gợi ý...</div>
+      <div class="ai-card-reason">AI đang phân tích mục tiêu của bạn, vui lòng chờ một chút.</div>
+    </div>
+  </div>
+`;
 
   aiRunBtn.disabled = true;
   aiRunBtn.textContent = "Đang gợi ý…";
