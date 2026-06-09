@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker — Theo dõi thói quen mỗi ngày</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">✅</span>
+        <div>
+          <h1>Habit Tracker</h1>
+          <p class="subtitle">Theo dõi thói quen hằng ngày của bạn</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="today-pill" id="todayPill"></div>
+        <button class="btn btn-ghost" id="openAiBtn">✨ AI gợi ý</button>
+        <button class="btn btn-primary" id="openAddBtn">+ Thêm thói quen</button>
+      </div>
+    </header>
+
+    <!-- Summary stats -->
+    <section class="stats-row" id="statsRow"></section>
+
+    <!-- Habit list -->
+    <main>
+      <div class="section-title">
+        <h2>Hôm nay</h2>
+        <span class="muted" id="todayProgressText"></span>
+      </div>
+      <div class="habit-list" id="habitList"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-emoji">🌱</div>
+        <h3>Chưa có thói quen nào</h3>
+        <p>Bắt đầu bằng cách thêm một thói quen bạn muốn duy trì mỗi ngày.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">+ Tạo thói quen đầu tiên</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit habit modal -->
+  <div class="modal-overlay" id="habitModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Thêm thói quen</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Đóng">✕</button>
+      </div>
+      <form id="habitForm" class="modal-body">
+        <label class="field">
+          <span>Tên thói quen</span>
+          <input type="text" id="habitName" maxlength="60" required
+                 placeholder="Ví dụ: Uống 2 lít nước mỗi ngày" />
+        </label>
+
+        <label class="field">
+          <span>Biểu tượng</span>
+          <div class="emoji-picker" id="emojiPicker"></div>
+        </label>
+
+        <label class="field">
+          <span>Màu sắc</span>
+          <div class="color-picker" id="colorPicker"></div>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI suggest modal -->
+  <div class="modal-overlay" id="aiModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+      <div class="modal-header">
+        <h3 id="aiTitle">✨ AI gợi ý thói quen</h3>
+        <button class="icon-btn" id="closeAiBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Bạn muốn cải thiện điều gì?</span>
+          <input type="text" id="aiGoal" maxlength="80"
+                 placeholder="Ví dụ: tôi muốn sống khỏe hơn" />
+        </label>
+        <div class="ai-examples" id="aiExamples"></div>
+        <button type="button" class="btn btn-primary ai-run-btn" id="aiRunBtn">Gợi ý cho tôi</button>
+        <div class="ai-error" id="aiError" hidden></div>
+        <div class="ai-results" id="aiResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail modal (calendar + stats) -->
+  <div class="modal-overlay" id="detailModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="detailTitle">Chi tiết</h3>
+        <button class="icon-btn" id="closeDetailBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
