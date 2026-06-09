@@ -487,3 +487,72 @@ body {
   .habit-meta { gap: 8px; }
   .brand h1 { font-size: 20px; }
 }
+/* AI responsive mobile */
+@media (max-width: 620px) {
+  .ai-card {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ai-card-info {
+    min-width: 0;
+  }
+
+  .ai-card-name {
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ai-card-reason {
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .ai-card .btn {
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .modal {
+    max-width: 100%;
+    border-radius: 18px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .ai-card {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    grid-template-areas:
+      "emoji info"
+      "button button";
+  }
+
+  .ai-card-emoji {
+    grid-area: emoji;
+  }
+
+  .ai-card-info {
+    grid-area: info;
+  }
+
+  .ai-card .btn {
+    grid-area: button;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .ai-examples {
+    gap: 6px;
+  }
+
+  .ai-chip {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
