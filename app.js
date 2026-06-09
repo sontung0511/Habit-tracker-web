@@ -9,7 +9,7 @@
 const STORAGE_KEY = "habit-tracker.v1";
 
 // AI backend. Nếu backend chạy port khác thì đổi ở đây.
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = "https://habit-tracker-server-itfs.onrender.com";
 
 const EMOJIS = ["💧", "🏃", "📖", "🚭", "😴", "🇬🇧", "🧘", "🥗", "💪", "🎯", "🧠", "✍️"];
 const COLORS = ["#6c8cff", "#34d399", "#fbbf24", "#f87171", "#a78bfa", "#22d3ee", "#fb923c", "#f472b6"];
